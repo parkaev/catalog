@@ -1,4 +1,4 @@
-import type { Product } from './types'
+import type { Product } from '../types'
 
 export function filterProducts(products: Product[], query: string) {
     const search = query.trim().toLowerCase()

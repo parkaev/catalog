@@ -1,5 +1,5 @@
-import { formatPrice } from './formatPrice'
-import ProductImage from './ProductImage'
+import { formatPrice } from './utils/formatPrice'
+import ProductImage from './components/ProductImage'
 import type { Product } from './types'
 
 type Props = {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { countInCart, loadCart, saveCart } from './cart'
-import { filterProducts } from './filterProducts'
-import ProductCard from './ProductCard'
-import ProductModal from './ProductModal'
+import { countInCart, loadCart, saveCart } from './utils/cart'
+import { filterProducts } from './utils/filterProducts'
+import ProductCard from './components/ProductCard'
+import ProductModal from './components/ProductModal'
 import type { Product } from './types'
 import { Store } from 'lucide-react'
 

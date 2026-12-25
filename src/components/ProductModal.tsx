@@ -1,7 +1,7 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
-import { formatPrice } from './formatPrice'
+import { formatPrice } from '../utils/formatPrice'
 import ProductImage from './ProductImage'
-import type { Product } from './types'
+import type { Product } from '../types'
 import { X } from 'lucide-react'
 
 type Props = {
