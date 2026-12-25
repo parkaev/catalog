@@ -185,15 +185,40 @@ h1 {
     border-radius: 18px;
 }
 
-.card .image {
+.card-media {
+    display: block;
+    position: relative;
+    width: 100%;
     margin-bottom: 6px;
+}
+
+.card-media .image {
+    margin-bottom: 0;
     border-radius: 0;
 }
 
-.card span:not(.image),
-.card strong {
+.card > span:not(.card-media),
+.card > strong {
     padding: 0 14px;
     transition: color 0.25s ease;
+}
+
+.card-badge {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--accent-dark);
+    background: rgb(255 255 255 / 94%);
+    border: 1px solid rgb(105 69 237 / 16%);
+    border-radius: 50%;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    box-shadow: 0 2px 8px rgb(25 20 55 / 10%);
+    pointer-events: none;
 }
 
 .no-image {
@@ -307,7 +332,7 @@ body:has(dialog[open]) {
         box-shadow: 0 2px 6px rgb(25 20 55 / 10%), 0 10px 28px rgb(25 20 55 / 12%);
     }
 
-    .card:hover>span:not(.image) {
+    .card:hover > span:not(.card-media) {
         color: var(--accent);
     }
 
@@ -385,8 +410,8 @@ body:has(dialog[open]) {
         font-size: 18px;
     }
 
-    .card span:not(.image),
-    .card strong {
+    .card > span:not(.card-media),
+    .card > strong {
         padding: 0 10px;
     }
 }

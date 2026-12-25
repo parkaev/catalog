@@ -101,7 +101,11 @@ export default function App() {
                     <ul className="grid">
                         {visibleProducts.map((product) => (
                             <li key={product.id}>
-                                <ProductCard product={product} onClick={() => setSelected(product)} />
+                                <ProductCard
+                                    product={product}
+                                    isInCart={cart.includes(product.id)}
+                                    onClick={() => setSelected(product)}
+                                />
                             </li>
                         ))}
                     </ul>
