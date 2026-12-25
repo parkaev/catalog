@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { formatPrice } from './formatPrice'
 import ProductImage from './ProductImage'
 import type { Product } from './types'
+import { X } from 'lucide-react'
 
 type Props = {
     product: Product
@@ -52,15 +53,18 @@ export default function ProductModal({ product, isInCart, onBuy, onClose }: Prop
                     aria-label="Закрыть"
                     onClick={() => dialogRef.current?.close()}
                 >
-                    X
+                    <X size={20} />
                 </button>
                 <ProductImage src={product.image} alt={product.title} />
-                <h2 id="modal-title">{product.title}</h2>
-                <p>{product.description}</p>
-                <strong>{formatPrice(product.price)}</strong>
-                <button className="buy" type="button" onClick={onBuy}>
-                    {isInCart ? 'Убрать из корзины' : 'Купить'}
-                </button>
+                <div className="modal-info">
+                    <small>{product.category}</small>
+                    <h2 id="modal-title">{product.title}</h2>
+                    <p>{product.description}</p>
+                    <strong>{formatPrice(product.price)}</strong>
+                    <button className="button buy" type="button" onClick={onBuy}>
+                        {isInCart ? 'Убрать из корзины' : 'Купить'}
+                    </button>
+                </div>
             </div>
         </dialog>
     )

@@ -4,6 +4,7 @@ import { filterProducts } from './filterProducts'
 import ProductCard from './ProductCard'
 import ProductModal from './ProductModal'
 import type { Product } from './types'
+import { Store } from 'lucide-react'
 
 type Status = 'loading' | 'error' | 'ready'
 
@@ -38,7 +39,7 @@ export default function App() {
         saveCart(cart)
     }, [cart])
 
-    function buy(id: number) {
+    function toggleCart(id: number) {
         if (cart.includes(id)) {
             setCart(cart.filter((item) => item !== id))
         } else {
@@ -49,54 +50,72 @@ export default function App() {
     const visibleProducts = filterProducts(products, query)
 
     return (
-        <main>
-            <h1>Каталог товаров</h1>
-            {status === 'ready' && <p>В корзине: {countInCart(products, cart)}</p>}
+        <>
+            <header className="header">
+                <div className="container header-content">
+                    <div className="logo">
+                        <Store size={32} />
+                        Shop
+                    </div>
 
-            <input
-                type="search"
-                placeholder="Поиск по названию"
-                aria-label="Поиск по названию"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-            />
-
-            {status === 'loading' && <p role="status">Загрузка товаров…</p>}
-
-            {status === 'error' && (
-                <div role="alert">
-                    <p>Не удалось загрузить товары</p>
-                    <button
-                        onClick={() => {
-                            setStatus('loading')
-                            loadProducts('/products.json')
-                        }}
-                    >
-                        Повторить
-                    </button>
+                    <input
+                        className="search"
+                        type="search"
+                        placeholder="Поиск по названию"
+                        aria-label="Поиск по названию"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                    />
+                    {status === 'ready' && (
+                        <p className="cart">
+                            В корзине: <b>{countInCart(products, cart)}</b>
+                        </p>
+                    )}
                 </div>
-            )}
+            </header>
 
-            {status === 'ready' && visibleProducts.length === 0 && <p>Ничего не найдено</p>}
+            <main className="container">
+                <h1>Каталог товаров</h1>
 
-            {status === 'ready' && (
-                <ul className="grid">
-                    {visibleProducts.map((product) => (
-                        <li key={product.id}>
-                            <ProductCard product={product} onClick={() => setSelected(product)} />
-                        </li>
-                    ))}
-                </ul>
-            )}
+                {status === 'loading' && <p role="status">Загрузка товаров…</p>}
 
-            {selected && (
-                <ProductModal
-                    product={selected}
-                    isInCart={cart.includes(selected.id)}
-                    onBuy={() => buy(selected.id)}
-                    onClose={() => setSelected(null)}
-                />
-            )}
-        </main>
+                {status === 'error' && (
+                    <div role="alert">
+                        <p>Не удалось загрузить товары</p>
+                        <button
+                            className="button"
+                            type="button"
+                            onClick={() => {
+                                setStatus('loading')
+                                loadProducts('/products.json')
+                            }}
+                        >
+                            Повторить
+                        </button>
+                    </div>
+                )}
+
+                {status === 'ready' && visibleProducts.length === 0 && <p role="status">Ничего не найдено</p>}
+
+                {status === 'ready' && (
+                    <ul className="grid">
+                        {visibleProducts.map((product) => (
+                            <li key={product.id}>
+                                <ProductCard product={product} onClick={() => setSelected(product)} />
+                            </li>
+                        ))}
+                    </ul>
+                )}
+
+                {selected && (
+                    <ProductModal
+                        product={selected}
+                        isInCart={cart.includes(selected.id)}
+                        onBuy={() => toggleCart(selected.id)}
+                        onClose={() => setSelected(null)}
+                    />
+                )}
+            </main>
+        </>
     )
 }

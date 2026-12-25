@@ -21,7 +21,7 @@ export default class ErrorBoundary extends Component<Props, State> {
                 <main>
                     <div role="alert">
                         <p>Что-то пошло не так</p>
-                        <button type="button" onClick={() => location.reload()}>
+                        <button className="button" type="button" onClick={() => location.reload()}>
                             Перезагрузить страницу
                         </button>
                     </div>
