@@ -1,62 +1,76 @@
 import { useEffect, useState } from 'react'
+import { filterProducts } from './filterProducts'
 import ProductCard from './ProductCard'
 import type { Product } from './types'
 
 type Status = 'loading' | 'error' | 'ready'
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>([])
-  const [status, setStatus] = useState<Status>('loading')
+    const [products, setProducts] = useState<Product[]>([])
+    const [status, setStatus] = useState<Status>('loading')
+    const [query, setQuery] = useState('')
 
-  function loadProducts(url: string) {
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) throw new Error('Ошибка загрузки')
-        return response.json()
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) throw new Error('Ожидался список товаров')
-        setProducts(data)
-        setStatus('ready')
-      })
-      .catch(() => setStatus('error'))
-  }
+    function loadProducts(url: string) {
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) throw new Error('Ошибка загрузки')
+                return response.json()
+            })
+            .then((data) => {
+                if (!Array.isArray(data)) throw new Error('Ожидался список товаров')
+                setProducts(data)
+                setStatus('ready')
+            })
+            .catch(() => setStatus('error'))
+    }
 
-  useEffect(() => {
-    // Для воспроизводимости ошибки - открыть ?error=1 в адресной строке
-    const needError = location.search === '?error=1'
-    loadProducts(needError ? '/wrong.json' : '/products.json')
-  }, [])
+    useEffect(() => {
+        // Для воспроизводимости ошибки - открыть ?error=1 в адресной строке
+        const needError = location.search === '?error=1'
+        loadProducts(needError ? '/wrong.json' : '/products.json')
+    }, [])
 
-  return (
-    <main>
-      <h1>Каталог товаров</h1>
+    const visibleProducts = filterProducts(products, query)
 
-      {status === 'loading' && <p role="status">Загрузка товаров…</p>}
+    return (
+        <main>
+            <h1>Каталог товаров</h1>
 
-      {status === 'error' && (
-        <div role="alert">
-          <p>Не удалось загрузить товары</p>
-          <button
-            onClick={() => {
-              setStatus('loading')
-              loadProducts('/products.json')
-            }}
-          >
-            Повторить
-          </button>
-        </div>
-      )}
+            <input
+                type="search"
+                placeholder="Поиск по названию"
+                aria-label="Поиск по названию"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+            />
 
-      {status === 'ready' && (
-        <ul className="grid">
-          {products.map((product) => (
-            <li key={product.id}>
-              <ProductCard product={product} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
-  )
+            {status === 'loading' && <p role="status">Загрузка товаров…</p>}
+
+            {status === 'error' && (
+                <div role="alert">
+                    <p>Не удалось загрузить товары</p>
+                    <button
+                        onClick={() => {
+                            setStatus('loading')
+                            loadProducts('/products.json')
+                        }}
+                    >
+                        Повторить
+                    </button>
+                </div>
+            )}
+
+            {status === 'ready' && visibleProducts.length === 0 && <p>Ничего не найдено</p>}
+
+            {status === 'ready' && (
+                <ul className="grid">
+                    {visibleProducts.map((product) => (
+                        <li key={product.id}>
+                            <ProductCard product={product} />
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </main>
+    )
 }
