@@ -11,6 +11,7 @@ export default function App() {
     const [status, setStatus] = useState<Status>('loading')
     const [query, setQuery] = useState('')
     const [selected, setSelected] = useState<Product | null>(null)
+    const [cart, setCart] = useState<number[]>([])
 
     function loadProducts(url: string) {
         fetch(url)
@@ -32,11 +33,16 @@ export default function App() {
         loadProducts(needError ? '/wrong.json' : '/products.json')
     }, [])
 
+    function buy(id: number) {
+        if (!cart.includes(id)) setCart([...cart, id])
+    }
+
     const visibleProducts = filterProducts(products, query)
 
     return (
         <main>
             <h1>Каталог товаров</h1>
+            <p>В корзине: {cart.length}</p>
 
             <input
                 type="search"
@@ -74,7 +80,14 @@ export default function App() {
                 </ul>
             )}
 
-            {selected && <ProductModal product={selected} onClose={() => setSelected(null)} />}
+            {selected && (
+                <ProductModal
+                    product={selected}
+                    isInCart={cart.includes(selected.id)}
+                    onBuy={() => buy(selected.id)}
+                    onClose={() => setSelected(null)}
+                />
+            )}
         </main>
     )
 }

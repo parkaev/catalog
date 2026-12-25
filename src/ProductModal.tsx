@@ -5,10 +5,12 @@ import type { Product } from './types'
 
 type Props = {
     product: Product
+    isInCart: boolean
+    onBuy: () => void
     onClose: () => void
 }
 
-export default function ProductModal({ product, onClose }: Props) {
+export default function ProductModal({ product, isInCart, onBuy, onClose }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null)
 
     useEffect(() => {
@@ -38,6 +40,9 @@ export default function ProductModal({ product, onClose }: Props) {
                 <h2 id="modal-title">{product.title}</h2>
                 <p>{product.description}</p>
                 <strong>{formatPrice(product.price)}</strong>
+                <button className="buy" type="button" onClick={onBuy}>
+                    {isInCart ? 'Добавлено в корзину' : 'Купить'}
+                </button>
             </div>
         </dialog>
     )
