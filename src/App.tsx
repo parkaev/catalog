@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { filterProducts } from './filterProducts'
 import ProductCard from './ProductCard'
+import ProductModal from './ProductModal'
 import type { Product } from './types'
 
 type Status = 'loading' | 'error' | 'ready'
@@ -9,6 +10,7 @@ export default function App() {
     const [products, setProducts] = useState<Product[]>([])
     const [status, setStatus] = useState<Status>('loading')
     const [query, setQuery] = useState('')
+    const [selected, setSelected] = useState<Product | null>(null)
 
     function loadProducts(url: string) {
         fetch(url)
@@ -66,11 +68,13 @@ export default function App() {
                 <ul className="grid">
                     {visibleProducts.map((product) => (
                         <li key={product.id}>
-                            <ProductCard product={product} />
+                            <ProductCard product={product} onClick={() => setSelected(product)} />
                         </li>
                     ))}
                 </ul>
             )}
+
+            {selected && <ProductModal product={selected} onClose={() => setSelected(null)} />}
         </main>
     )
 }

@@ -4,14 +4,15 @@ import type { Product } from './types'
 
 type Props = {
     product: Product
+    onClick: () => void
 }
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({ product, onClick }: Props) {
     return (
-        <div className="card">
+        <button className="card" type="button" onClick={onClick}>
             <ProductImage src={product.image} alt={product.title} />
             <span>{product.title}</span>
             <strong>{formatPrice(product.price)}</strong>
-        </div>
+        </button>
     )
 }
