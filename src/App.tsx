@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { countInCart, loadCart, saveCart } from './cart'
 import { filterProducts } from './filterProducts'
 import ProductCard from './ProductCard'
 import ProductModal from './ProductModal'
@@ -11,7 +12,7 @@ export default function App() {
     const [status, setStatus] = useState<Status>('loading')
     const [query, setQuery] = useState('')
     const [selected, setSelected] = useState<Product | null>(null)
-    const [cart, setCart] = useState<number[]>([])
+    const [cart, setCart] = useState<number[]>(loadCart)
 
     function loadProducts(url: string) {
         fetch(url)
@@ -33,8 +34,16 @@ export default function App() {
         loadProducts(needError ? '/wrong.json' : '/products.json')
     }, [])
 
+    useEffect(() => {
+        saveCart(cart)
+    }, [cart])
+
     function buy(id: number) {
-        if (!cart.includes(id)) setCart([...cart, id])
+        if (cart.includes(id)) {
+            setCart(cart.filter((item) => item !== id))
+        } else {
+            setCart([...cart, id])
+        }
     }
 
     const visibleProducts = filterProducts(products, query)
@@ -42,7 +51,7 @@ export default function App() {
     return (
         <main>
             <h1>Каталог товаров</h1>
-            <p>В корзине: {cart.length}</p>
+            {status === 'ready' && <p>В корзине: {countInCart(products, cart)}</p>}
 
             <input
                 type="search"

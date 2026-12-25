@@ -41,7 +41,7 @@ export default function ProductModal({ product, isInCart, onBuy, onClose }: Prop
                 <p>{product.description}</p>
                 <strong>{formatPrice(product.price)}</strong>
                 <button className="buy" type="button" onClick={onBuy}>
-                    {isInCart ? 'Добавлено в корзину' : 'Купить'}
+                    {isInCart ? 'Убрать из корзины' : 'Купить'}
                 </button>
             </div>
         </dialog>
