@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { formatPrice } from './formatPrice'
 import ProductImage from './ProductImage'
 import type { Product } from './types'
@@ -17,12 +17,30 @@ export default function ProductModal({ product, isInCart, onBuy, onClose }: Prop
         dialogRef.current?.showModal()
     }, [])
 
+    function trapFocus(event: KeyboardEvent<HTMLDialogElement>) {
+        if (event.key !== 'Tab') return
+
+        const buttons = event.currentTarget.querySelectorAll('button')
+        const first = buttons[0]
+        const last = buttons[buttons.length - 1]
+        const active = document.activeElement
+
+        if (event.shiftKey && (active === first || active === event.currentTarget)) {
+            event.preventDefault()
+            last.focus()
+        } else if (!event.shiftKey && active === last) {
+            event.preventDefault()
+            first.focus()
+        }
+    }
+
     return (
         <dialog
             ref={dialogRef}
             className="modal"
             aria-labelledby="modal-title"
             onClose={onClose}
+            onKeyDown={trapFocus}
             onClick={(event) => {
                 if (event.target === dialogRef.current) dialogRef.current.close()
             }}
