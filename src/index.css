@@ -206,7 +206,6 @@ h1 {
     width: min(860px, 92vw);
     max-height: 90vh;
     padding: 0;
-    /* иначе клик по отступу закроет окно */
     color: inherit;
     border: none;
     border-radius: 24px;
@@ -224,6 +223,19 @@ h1 {
     from {
         opacity: 0;
         transform: scale(0.98);
+    }
+}
+
+.modal[open]::backdrop {
+    animation: backdrop-appear 0.2s ease-out;
+}
+
+@keyframes backdrop-appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
 

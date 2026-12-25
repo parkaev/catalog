@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# Каталог товаров
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Одностраничное приложение на React и TypeScript (сборщик Vite): список товаров, поиск по названию и окно с подробной информацией.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Нужен Node.js 22.12+ или 24 и npm.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Откройте адрес из строки `Local` в терминале (обычно http://localhost:5173).
+
+Фотографии загружаются по ссылкам из `products.json`, поэтому нужен интернет.
+
+Другие команды:
+
+- `npm test`: тесты поиска и корзины;
+- `npm run build`: проверка типов и сборка в `dist/`;
+- `npm run preview`: просмотр собранной версии;
+- `npm run lint`: проверка линтером.
+
+## Как проверить состояние ошибки
+
+Добавьте `?error=1` к адресу: `http://localhost:5173/?error=1`. Приложение запросит несуществующий файл и покажет ошибку. «Повторить» загрузит настоящий `products.json`.
+
+## Структура
+
+| Файл в `src/` | За что отвечает |
+|---|---|
+| `App.tsx` | состояние приложения и загрузка товаров |
+| `main.tsx` | точка входа приложения |
+| `types.ts` | типы данных каталога и корзины |
+| `index.css` | глобальные стили и анимации |
+| `components/ProductCard.tsx` | карточка товара |
+| `components/ProductModal.tsx` | модальное окно и фокус-трап |
+| `components/ProductImage.tsx` | картинка и замена при ошибке |
+| `components/ErrorBoundary.tsx` | запасной экран |
+| `utils/filterProducts.ts` | поиск и фильтрация товаров |
+| `utils/cart.ts` | корзина в `localStorage` |
+| `utils/formatPrice.ts` | формат цены |
+
+## Инструменты
+
+- React, TypeScript, Vite, Vitest, Oxlint.
+- Иконки lucide-react, шрифт Roboto из Google Fonts (лицензия OFL).
+- Git.
+- LLM: При разработке данного приложения, я ипользовал Claude (Anthropic). Он помогам мне в ускорении моего рабочего процесса, а также составил черновик данного README.
